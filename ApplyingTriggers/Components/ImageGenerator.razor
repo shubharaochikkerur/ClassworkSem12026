@@ -1,0 +1,51 @@
+﻿@* Components/ImageGenerator *@
+<h2>Dynamic image generator - display text as image</h2>
+
+<div class="p-3 border rounded bg-light">
+    <input @bind="text" class="form-control" placeholder="Enter text" />
+    <button class="btn btn-primary mt-2" @onclick="DrawMyText">Draw text</button>
+
+    @if (!string.IsNullOrEmpty(imageUrl))
+    {
+        <div class="mt-3">
+            <img src="@imageUrl" alt="Text presented as Image" class="border shadow-sm" />
+        </div>
+    }
+</div>
+
+<div class="col-md-4">
+    <input type="number" min="50" max="250" @bind="diameter1" class="form-control mb-2" placeholder="Enter diameter" />
+    <button class="btn btn-success" @onclick="() => DrawMeACircle()">Generate Circle</button>
+
+    @if (!string.IsNullOrEmpty(imageUrl2))
+    {
+        <div class="mt-3">
+            <img src="@imageUrl2" class="border shadow-sm img-fluid" />
+        </div>
+    }
+</div>
+
+@code {
+    private string text = "Hello MVC + Blazor";
+    private string imageUrl;
+    private string text1 = "Greetings";
+    private string imageUrl2;
+    private int diameter1=50;
+
+    // protected override void OnInitialized() => DrawMyText();
+    private void DrawMyText()
+    {
+        string textToUse = string.IsNullOrWhiteSpace(text) ? "Hello MVC + Blazor" : text;
+        // add a timestamp to force image refresh
+        imageUrl = $"api/image/drawmytext?text={textToUse}&t={DateTime.Now.Ticks}";
+    }
+
+    private void DrawMeACircle()
+    {
+        string textToUse = string.IsNullOrWhiteSpace(text1) ? "Hello MVC + Blazor" : text1;
+        // add a timestamp to force image refresh
+        var t = DateTime.Now.Ticks;
+        imageUrl2 = $"api/image/drawmeacircle?diameter={diameter1}&text={textToUse}&t={t}";
+    }
+}
+
